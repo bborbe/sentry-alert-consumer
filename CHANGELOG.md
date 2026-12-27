@@ -6,13 +6,11 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## v0.3.0
 
 - chore: bump github.com/bborbe/agent to v0.159.1 so github.com/bborbe/vault-cli is no longer in go.mod (agent uses github.com/bborbe/vault)
 - chore: remove 5 stale vulnerability ignore IDs
 - ci: install Trivy from a pinned, checksum-verified release tarball so the test job stops failing on the removed `apt-key` helper
-
-## v0.3.0
-
 - chore: bump the go directive to 1.27.4 for GO-2026-6859 (stdlib MaxBytesReader header race)
 - fix: derive `task_identifier` from the issue key alone instead of `(issue-key, date)`, so an issue that already has an open task is not given a fresh daily copy — the controller resolves the create to the existing file and refuses it while that task is non-terminal, reopening it once terminal
 - feat: add a `BUILD_TARGET` selector to `Makefile.docker` so `build` can dispatch the cluster runner (`hack/build-cluster.sh`) with a named commit while the default `local` arm keeps the existing `docker build` command and tag
